@@ -43,7 +43,9 @@ def db() -> sqlite3.Connection:
 
 
 def authorize(authorization: str | None) -> None:
-    if API_TOKEN and authorization != f"Bearer {API_TOKEN}":
+    if not API_TOKEN:
+        raise HTTPException(status_code=503, detail="Writes are disabled until CONTEXT_MANAGER_TOKEN is configured")
+    if authorization != f"Bearer {API_TOKEN}":
         raise HTTPException(status_code=401, detail="Invalid or missing bearer token")
 
 
